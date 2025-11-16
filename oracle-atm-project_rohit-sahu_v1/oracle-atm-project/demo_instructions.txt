@@ -1,0 +1,25 @@
+DEMO STEPS - Oracle-Backed ATM Mini Project
+
+1) Prepare Oracle DB (local XE or remote)
+   - Create a user/schema (e.g., ATMUSER) and grant privileges.
+   - Example (run as SYS or privileged user):
+     CREATE USER atmuser IDENTIFIED BY atmpass;
+     GRANT CONNECT, RESOURCE TO atmuser;
+
+2) Run SQL scripts:
+   sqlplus atmuser/atmpass@XE @sql/create_tables.sql
+   sqlplus atmuser/atmpass@XE @sql/sample_data.sql
+
+3) Place Oracle JDBC jar (ojdbc11.jar) into project lib/ folder or install to local maven repo.
+
+4) Compile Java sources:
+   javac --release 20 -d out src/com/oracleatm/*.java
+
+5) Run with JDBC driver on classpath:
+   java -cp "out;lib/ojdbc11.jar" com.oracleatm.Main
+
+6) Demo credentials:
+   - User: user1 / 1234 (balance 1000)
+   - Admin: admin / 0000
+
+7) Try flows: login, deposit, withdraw, mini-statement, admin create user.
